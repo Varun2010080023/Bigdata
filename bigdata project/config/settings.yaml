@@ -1,0 +1,60 @@
+app:
+  timezone: "Australia/Sydney"
+  default_disease: "influenza"
+
+data:
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  features_dir: "data/features"
+  meta_dir: "data/meta"
+  cache_dir: "data/cache"
+
+models:
+  nowcast:
+    ridge:
+      alpha: 1.0
+    random_forest:
+      n_estimators: 300
+      max_depth: 8
+  forecast:
+    sarimax:
+      order: [1, 0, 1]
+      seasonal_order: [1, 1, 1, 52]
+    xgboost:
+      n_estimators: 200
+      max_depth: 4
+
+risk_thresholds:
+  low: 0.01
+  medium: 0.03
+  high: 0.06
+
+diseases:
+  - key: "influenza"
+    name: "Influenza"
+    color: "#3182bd"
+  - key: "covid19"
+    name: "COVID-19"
+    color: "#d62728"
+  - key: "rsv"
+    name: "RSV"
+    color: "#9467bd"
+
+alerts:
+  enabled: false
+  channels:
+    telegram:
+      bot_token: "${TELEGRAM_BOT_TOKEN}"
+      chat_id: "${TELEGRAM_CHAT_ID}"
+    email:
+      smtp_host: "${SMTP_HOST}"
+      smtp_user: "${SMTP_USERNAME}"
+      smtp_password: "${SMTP_PASSWORD}"
+
+google_trends:
+  geo: "AU-NSW"
+  keywords:
+    - "flu"
+    - "sore throat"
+    - "fever"
+    - "cough"
