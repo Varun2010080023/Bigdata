@@ -1,0 +1,28 @@
+# Byte-compiled / cached files
+__pycache__/
+*.py[cod]
+
+# Virtual environments
+.venv/
+env/
+venv/
+
+# IDE settings
+.vscode/
+.idea/
+
+# Data artifacts
+data/raw/
+data/processed/
+data/features/
+data/meta/
+data/cache/
+
+# Secrets
+.env
+
+# Misc
+*.log
+*.tmp
+.DS_Store
+Thumbs.db
